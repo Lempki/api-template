@@ -25,6 +25,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 USER appuser
 EXPOSE 8000
 # Docker and compose mark the container unhealthy when /health stops answering.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+# It checks every 5 seconds while the service starts, so it counts as healthy soon after it answers.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --start-interval=5s --retries=3 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
 CMD ["uvicorn", "api_template.main:app", "--host", "0.0.0.0", "--port", "8000"]
