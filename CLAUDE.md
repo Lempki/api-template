@@ -23,6 +23,7 @@ Read it before changing code. When the repositories are cloned side by side, the
 * `src/api_template/models.py` holds the request and response models.
 * `tests/test_shared.py` tests the shared modules and is a core file. `tests/test_api.py` tests this service's own routes.
 * `scripts/bootstrap.py` holds the steps of the setup scripts, and `scripts/run.py` the actions of the run scripts. `tests/test_bootstrap.py` and `tests/test_run.py` test them, and all four are core files.
+* `docs/` holds the guides that the README links to. They are core files, so they describe only what every service shares, and a service's README adds its own endpoints, settings, and tools.
 
 ## Template rules
 
